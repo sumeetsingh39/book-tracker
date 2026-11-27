@@ -1,22 +1,17 @@
 /* =========================================================
-   Book Tracker — soft reading-app look, light and dark
-   Warm paper background, rounded white cards, dark green serif
-   titles, beige pills, a floating tab bar. Rust is reserved for what
-   needs you; status is a coloured dot (see Status below).
-   Headlines: Besley. Interface text: Atkinson Hyperlegible Next.
-   Libron for prose (reviews, notes). All SIL OFL, self-hosted.
+   Book Tracker — editorial look, light and dark
+   A literary magazine's "coming soon" page: a large italic Fraunces
+   title, books set as lines on the page rather than cards, release
+   dates in a calendar column, generous white space and one cobalt
+   accent. Status is the date's colour (see Status below).
+   Display: Fraunces. Text: Libron. Labels and dates: Schibsted Grotesk.
+   All SIL OFL and self-hosted: Fraunces and Schibsted Grotesk through
+   Fontsource (imported in main.tsx), Libron from src/assets/fonts.
    ========================================================= */
 @font-face {
   font-family: "Libron";
   src: url("./assets/fonts/Libron-Regular.woff2") format("woff2");
   font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Libron";
-  src: url("./assets/fonts/Libron-Bold.woff2") format("woff2");
-  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -28,24 +23,10 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Besley";
-  src: url("./assets/fonts/Besley.woff2") format("woff2");
-  font-weight: 400 900;
+  font-family: "Libron";
+  src: url("./assets/fonts/Libron-Bold.woff2") format("woff2");
+  font-weight: 700;
   font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Atkinson Hyperlegible Next";
-  src: url("./assets/fonts/AtkinsonHyperlegibleNext.woff2") format("woff2");
-  font-weight: 200 800;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Atkinson Hyperlegible Next";
-  src: url("./assets/fonts/AtkinsonHyperlegibleNext-Italic.woff2") format("woff2");
-  font-weight: 200 800;
-  font-style: italic;
   font-display: swap;
 }
 
@@ -55,50 +36,46 @@
   padding: 0;
 }
 
-/* Light: warm paper, white cards, green-black ink, rust accent.
-   Dark: the same room with the lamp on. Each colour is light-dark(light, dark)
-   and follows color-scheme, which <meta name="color-scheme"> sets: "light dark"
-   follows the system, "light" or "dark" pins a choice (see useTheme). */
+/* Light: near-white page, ink text, cobalt accent.
+   Dark: ink-blue night page, warm off-white text, a lighter cobalt.
+   Each colour is light-dark(light, dark) and follows color-scheme, which
+   <meta name="color-scheme"> sets: "light dark" follows the system, "light"
+   or "dark" pins a choice (see useTheme). */
 :root {
-  --bg: light-dark(#efebe4, #131513);
-  --surface: light-dark(#fbfaf6, #1c1f1c);
-  --surface-hover: light-dark(#f3f0e9, #242824);
-  --chip: light-dark(#e8e3d9, #2a2e2a);
-  --chip-hover: light-dark(#ddd7cb, #343933);
-  --heading: light-dark(#1c3326, #e3ead9);
-  --text: light-dark(#2a2b27, #e4e0d6);
-  --text-muted: light-dark(#6c675f, #a29c91);
-  --border: light-dark(#e4ded3, #2c302c);
-  --border-strong: light-dark(#c9c1b3, #454a44);
-  --accent: light-dark(#9c3f22, #e38c66);
-  --accent-contrast: light-dark(#fbfaf6, #131513);
-  /* Status: due needs you (rust), overdue is waiting (ochre), soon is
-     green, later and undated recede. All ≥4.5:1 on --surface in both themes. */
-  --due: var(--accent);
-  --overdue: light-dark(#86621a, #d4b06a);
-  --upcoming: light-dark(#3a6845, #8fbf88);
-  --soon: light-dark(#5b7a5f, #9fb59a);
-  --undated: light-dark(#6f685e, #a29c91);
-  --danger: light-dark(#b42a1f, #f07a6a);
-  --glass: light-dark(rgba(251, 250, 246, 0.92), rgba(32, 36, 32, 0.92));
-  --glass-border: light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.08));
-  --shadow: light-dark(rgba(60, 50, 35, 0.14), rgba(0, 0, 0, 0.5));
-  --shadow-soft-near: light-dark(rgba(60, 50, 35, 0.06), rgba(0, 0, 0, 0.3));
-  --shadow-soft-far: light-dark(rgba(60, 50, 35, 0.06), rgba(0, 0, 0, 0.2));
-  --shadow-soft: 0 1px 2px var(--shadow-soft-near), 0 4px 14px var(--shadow-soft-far);
-  --backdrop: light-dark(rgba(30, 28, 22, 0.4), rgba(0, 0, 0, 0.6));
-  --font-display: "Besley", "Clarendon", Rockwell, Georgia, serif;
+  --bg: light-dark(#fbfbf8, #0f1115);
+  --surface: light-dark(#ffffff, #171a20);
+  --surface-hover: light-dark(#f1f1ec, #20242c);
+  --text: light-dark(#15161a, #ebe9e4);
+  --text-muted: light-dark(#5f6066, #9d9ea5);
+  --rule: light-dark(#dcdcd5, #2a2d34);
+  --rule-strong: light-dark(#b4b4ac, #474b55);
+  /* Borders that mark a field or button: 3:1 against the page, as a control's
+     outline needs to be (the rules above are only decoration) */
+  --control: light-dark(#85857d, #6b707b);
+  --accent: light-dark(#2343c8, #8fa8ff);
+  --accent-contrast: light-dark(#ffffff, #0f1115);
+  /* Status, carried by the release date's colour: due needs you (red), this
+     month is the accent, the next three months are plain ink, overdue is
+     waiting (ochre), later and undated recede. All ≥4.5:1 on --bg. */
+  --due: light-dark(#b3311d, #ff8b74);
+  --overdue: light-dark(#875c0d, #e0b064);
+  --upcoming: var(--accent);
+  --soon: var(--text);
+  --undated: var(--text-muted);
+  --danger: light-dark(#b42a1f, #ff8070);
+  --shadow: light-dark(rgba(21, 22, 26, 0.12), rgba(0, 0, 0, 0.55));
+  --backdrop: light-dark(rgba(21, 22, 26, 0.35), rgba(0, 0, 0, 0.6));
+  --font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
   --font-body: "Libron", "Newsreader", Georgia, serif;
-  --font-sans: "Atkinson Hyperlegible Next", "NV Legible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Schibsted Grotesk Variable", "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Each web font's x-height ratio (measured). Paired with every font-family
      below as font-size-adjust, so a fallback shown while the font loads is
      scaled to the same x-height and the swap doesn't shift the layout. */
-  --font-display-adjust: 0.52;
+  --font-display-adjust: 0.48;
+  --font-display-italic-adjust: 0.47;
   --font-body-adjust: 0.535;
-  --font-sans-adjust: 0.5;
-  --radius: 22px;
-  --radius-sm: 12px;
-  --tabbar-space: 0px;
+  --font-sans-adjust: 0.54;
+  --radius: 6px;
   color-scheme: light dark;
 }
 
@@ -114,55 +91,39 @@
    off the data-theme attribute index.html and useTheme also set. */
 @supports not (color: light-dark(#000, #fff)) {
   :root {
-    --bg: #efebe4;
-    --surface: #fbfaf6;
-    --surface-hover: #f3f0e9;
-    --chip: #e8e3d9;
-    --chip-hover: #ddd7cb;
-    --heading: #1c3326;
-    --text: #2a2b27;
-    --text-muted: #6c675f;
-    --border: #e4ded3;
-    --border-strong: #c9c1b3;
-    --accent: #9c3f22;
-    --accent-contrast: #fbfaf6;
-    --overdue: #86621a;
-    --upcoming: #3a6845;
-    --soon: #5b7a5f;
-    --undated: #6f685e;
+    --bg: #fbfbf8;
+    --surface: #ffffff;
+    --surface-hover: #f1f1ec;
+    --text: #15161a;
+    --text-muted: #5f6066;
+    --rule: #dcdcd5;
+    --rule-strong: #b4b4ac;
+    --control: #85857d;
+    --accent: #2343c8;
+    --accent-contrast: #ffffff;
+    --due: #b3311d;
+    --overdue: #875c0d;
     --danger: #b42a1f;
-    --glass: rgba(251, 250, 246, 0.92);
-    --glass-border: rgba(255, 255, 255, 0.7);
-    --shadow: rgba(60, 50, 35, 0.14);
-    --shadow-soft-near: rgba(60, 50, 35, 0.06);
-    --shadow-soft-far: rgba(60, 50, 35, 0.06);
-    --backdrop: rgba(30, 28, 22, 0.4);
+    --shadow: rgba(21, 22, 26, 0.12);
+    --backdrop: rgba(21, 22, 26, 0.35);
     color-scheme: light;
   }
 
   :root[data-theme="dark"] {
-    --bg: #131513;
-    --surface: #1c1f1c;
-    --surface-hover: #242824;
-    --chip: #2a2e2a;
-    --chip-hover: #343933;
-    --heading: #e3ead9;
-    --text: #e4e0d6;
-    --text-muted: #a29c91;
-    --border: #2c302c;
-    --border-strong: #454a44;
-    --accent: #e38c66;
-    --accent-contrast: #131513;
-    --overdue: #d4b06a;
-    --upcoming: #8fbf88;
-    --soon: #9fb59a;
-    --undated: #a29c91;
-    --danger: #f07a6a;
-    --glass: rgba(32, 36, 32, 0.92);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --shadow: rgba(0, 0, 0, 0.5);
-    --shadow-soft-near: rgba(0, 0, 0, 0.3);
-    --shadow-soft-far: rgba(0, 0, 0, 0.2);
+    --bg: #0f1115;
+    --surface: #171a20;
+    --surface-hover: #20242c;
+    --text: #ebe9e4;
+    --text-muted: #9d9ea5;
+    --rule: #2a2d34;
+    --rule-strong: #474b55;
+    --control: #6b707b;
+    --accent: #8fa8ff;
+    --accent-contrast: #0f1115;
+    --due: #ff8b74;
+    --overdue: #e0b064;
+    --danger: #ff8070;
+    --shadow: rgba(0, 0, 0, 0.55);
     --backdrop: rgba(0, 0, 0, 0.6);
     color-scheme: dark;
   }
@@ -203,16 +164,16 @@
    Base
    ========================================================= */
 
-/* Opening a modal hides the scrollbar; keep its space so the page doesn't shift */
+/* Keep the scrollbar's space so opening a modal doesn't shift the page */
 html {
   scrollbar-gutter: stable;
-  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-color: var(--rule-strong) transparent;
 }
 
 body {
-  font-family: var(--font-sans);
-  font-size-adjust: var(--font-sans-adjust);
-  font-size: 1.05rem;
+  font-family: var(--font-body);
+  font-size-adjust: var(--font-body-adjust);
+  font-size: 1.06rem;
   background: var(--bg);
   color: var(--text);
   line-height: 1.5;
@@ -224,14 +185,16 @@ body {
     color 0.2s;
 }
 
+/* A magazine measure: one comfortable column */
 .app {
-  max-width: 960px;
+  max-width: 52rem;
   margin: 0 auto;
-  padding: calc(1.75rem + env(safe-area-inset-top)) 1.5rem calc(4rem + var(--tabbar-space));
+  padding: calc(2.25rem + env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-right)) 5rem
+    max(1.5rem, env(safe-area-inset-left));
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--accent) 25%, transparent);
+  background: color-mix(in oklab, var(--accent) 22%, transparent);
 }
 
 input,
@@ -260,50 +223,61 @@ a {
   white-space: nowrap;
 }
 
-/* Status: a dot that takes its colour from --dot; undated is a hollow ring */
-.status-dot {
-  display: inline-block;
-  flex-shrink: 0;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 999px;
-  background: var(--dot, var(--undated));
+/* Small capitals in Schibsted Grotesk: dates, labels, tabs, buttons */
+.release-date,
+.tab,
+.book-status,
+.author-links,
+.collapsible-group > .collapsible-heading .collapsible-title,
+.btn-small,
+.form-actions button,
+.login-form button {
+  font-family: var(--font-sans);
+  font-size-adjust: var(--font-sans-adjust);
+  font-feature-settings: "tnum";
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
+/* Status colour, read by the release date, the author-card status word and
+   the dot beside it. */
 .status-due,
 .release-due {
-  --dot: var(--due);
+  --status: var(--due);
 }
 
 .status-overdue,
 .release-overdue {
-  --dot: var(--overdue);
+  --status: var(--overdue);
 }
 
 .status-upcoming,
 .release-this-month {
-  --dot: var(--upcoming);
+  --status: var(--upcoming);
 }
 
 .release-soon {
-  --dot: var(--soon);
+  --status: var(--soon);
 }
 
-.status-unknown .status-dot,
-.release-unknown .status-dot {
+.status-unknown,
+.release-later,
+.release-unknown {
+  --status: var(--undated);
+}
+
+.status-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--status, var(--undated));
+}
+
+.status-unknown .status-dot {
   background: none;
   box-shadow: inset 0 0 0 1.5px var(--undated);
-}
-
-/* Rounded white card used by most content */
-.release-list,
-.author-card,
-.link-banner,
-.author-opened {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-soft);
 }
 
 /* =========================================================
@@ -311,7 +285,7 @@ a {
    ========================================================= */
 
 .masthead {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
 }
 
 .masthead-top {
@@ -323,58 +297,52 @@ a {
 
 .masthead-title {
   font-family: var(--font-display);
-  font-size-adjust: var(--font-display-adjust);
-  font-size: clamp(2.3rem, 9vw, 3.4rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  color: var(--heading);
+  font-size-adjust: var(--font-display-italic-adjust);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(3rem, 12vw, 4.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
   min-width: 0;
 }
 
 .masthead-actions {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.25rem;
   flex-shrink: 0;
-  padding-top: 0.35rem;
+  padding-top: 0.4rem;
 }
 
 .dateline {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--text);
-  margin-top: 0.4rem;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-top: 0.6rem;
 }
 
 .subtitle {
-  font-family: var(--font-body);
-  font-size-adjust: var(--font-body-adjust);
-  font-style: italic;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   color: var(--text-muted);
-  margin-top: 0.15rem;
 }
 
-/* Round icon button (header actions, theme, account) */
+/* Icon button (add, theme, account) */
 .icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.6rem;
-  height: 2.6rem;
-  border-radius: 999px;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius);
   background: none;
   border: none;
-  color: var(--heading);
-  font-size: 1.55rem;
+  color: var(--text);
+  font-size: 1.6rem;
   cursor: pointer;
-  transition:
-    background 0.15s,
-    color 0.15s;
+  transition: background 0.15s;
 }
 
-/* Small round controls keep their look but get a 44px touch area */
+/* Small controls keep their look but get a 44px touch area */
 .icon-btn,
 .book-menu-button,
 .modal-close,
@@ -401,7 +369,7 @@ a {
 
 .icon-btn:hover,
 .icon-btn[aria-expanded="true"] {
-  background: var(--chip);
+  background: var(--surface-hover);
 }
 
 .icon-btn:disabled {
@@ -410,82 +378,64 @@ a {
 }
 
 /* =========================================================
-   Tab bar: a frosted pill, sticky at the top on wide screens,
-   floating at the bottom on phones
+   Section tabs: a line of small capitals under the masthead,
+   staying in view as the page scrolls
    ========================================================= */
 
 .tabbar {
   position: sticky;
-  top: 0.75rem;
+  top: 0;
   z-index: 20;
-  display: flex;
-  margin-bottom: 1.75rem;
-  pointer-events: none;
+  margin: 0 0 2rem;
+  padding-top: env(safe-area-inset-top);
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
 }
 
 .tabs {
   display: flex;
-  gap: 0.25rem;
-  padding: 0.3rem;
-  border-radius: 999px;
-  background: var(--glass);
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 8px 28px var(--shadow);
-  -webkit-backdrop-filter: blur(18px) saturate(1.6);
-  backdrop-filter: blur(18px) saturate(1.6);
-  pointer-events: auto;
+  gap: 1.75rem;
 }
 
 .tab {
   display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: var(--font-sans);
-  font-size-adjust: var(--font-sans-adjust);
-  font-size: 0.95rem;
-  font-weight: 700;
-  padding: 0.5rem 1.05rem 0.5rem 0.85rem;
-  border-radius: 999px;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.85rem 0 0.65rem;
   background: none;
   border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px; /* the underline sits on the bar's rule */
   color: var(--text-muted);
   cursor: pointer;
   transition:
-    background 0.15s,
-    color 0.15s;
+    color 0.15s,
+    border-color 0.15s;
 }
 
 .tab:hover {
-  color: var(--heading);
+  color: var(--text);
 }
 
 .tab-active,
 .tab-active:hover {
-  color: var(--heading);
-  background: color-mix(in oklab, var(--heading) 13%, var(--surface));
+  color: var(--text);
+  border-bottom-color: var(--accent);
 }
 
-.tab-icon {
-  position: relative;
-  display: inline-flex;
-  font-size: 1.35rem;
-}
-
+/* Books due: a small figure after the label */
 .tab-badge {
-  position: absolute;
-  top: -0.4rem;
-  right: -0.65rem;
-  min-width: 1.15rem;
-  height: 1.15rem;
+  min-width: 1.2rem;
   padding: 0 0.3rem;
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--due);
   color: var(--accent-contrast);
   font-size: 0.68rem;
-  font-weight: 700;
-  line-height: 1.15rem;
+  line-height: 1.2rem;
+  letter-spacing: 0;
   text-align: center;
-  font-feature-settings: "tnum";
 }
 
 .tab-pane {
@@ -498,62 +448,57 @@ a {
 }
 
 /* =========================================================
-   Buttons: beige pills
+   Buttons: small capitals in a thin outline
    ========================================================= */
 
 .btn-small {
   display: inline-flex;
   align-items: center;
-  gap: 0.3em;
-  font-family: var(--font-sans);
-  font-size-adjust: var(--font-sans-adjust);
-  font-size: 0.9rem;
+  gap: 0.35em;
+  font-size: 0.74rem;
   font-weight: 600;
-  padding: 0.4rem 0.9rem;
-  background: var(--chip);
-  border: none;
-  border-radius: 999px;
+  padding: 0.45rem 0.8rem;
+  background: none;
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
   color: var(--text);
   cursor: pointer;
   white-space: nowrap;
   transition:
     background 0.15s,
+    border-color 0.15s,
     color 0.15s;
 }
 
 .btn-small:hover {
-  background: var(--chip-hover);
+  border-color: var(--text);
 }
 
 .btn-small:disabled {
   opacity: 0.45;
   cursor: not-allowed;
-  background: var(--chip);
+  border-color: var(--control);
 }
 
 .btn-primary,
 .btn-primary:disabled {
-  background: var(--heading);
-  color: var(--surface);
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
 }
 
 .btn-primary:hover {
-  background: color-mix(in oklab, var(--heading) 85%, var(--surface));
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
 }
 
 .btn-secondary {
-  background: none;
   color: var(--text-muted);
-  box-shadow: inset 0 0 0 1px var(--border-strong);
-}
-
-.btn-secondary:hover {
-  background: var(--chip);
-  color: var(--text);
 }
 
 .btn-small svg {
-  font-size: 1.05em;
+  font-size: 1.1em;
 }
 
 /* =========================================================
@@ -561,80 +506,80 @@ a {
    ========================================================= */
 
 .search-bar {
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
 }
 
 .search-row {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 1rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.9rem;
 }
 
 .search-input {
   flex: 1;
   min-width: 0;
-  padding: 0.75rem 1.2rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  box-shadow: var(--shadow-soft);
+  padding: 0.5rem 0;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--control);
+  border-radius: 0;
   color: var(--text);
-  font-family: var(--font-sans);
-  font-size-adjust: var(--font-sans-adjust);
-  font-size: 1.05rem;
+  font-family: var(--font-body);
+  font-size-adjust: var(--font-body-adjust);
+  font-size: 1.2rem;
   outline: none;
   transition: border-color 0.15s;
 }
 
 .search-input:focus {
-  border-color: var(--accent);
+  border-bottom-color: var(--accent);
+  box-shadow: 0 1px 0 var(--accent);
 }
 
 .search-input::placeholder {
   color: var(--text-muted);
+  font-style: italic;
 }
 
 .count {
-  font-feature-settings: "tnum";
+  font-style: italic;
   color: var(--text-muted);
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.95rem;
   white-space: nowrap;
 }
 
 .filter-row {
   display: flex;
-  gap: 0.5rem 1.25rem;
+  gap: 0.5rem 1.75rem;
   flex-wrap: wrap;
 }
 
 .filter-group {
   display: flex;
-  align-items: center;
-  gap: 0.45rem;
+  align-items: baseline;
+  gap: 0.5rem;
 }
 
 .filter-group label {
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-style: italic;
+  font-size: 0.95rem;
   color: var(--text-muted);
 }
 
 .filter-group select {
   appearance: none;
-  padding: 0.35rem 1.9rem 0.35rem 0.85rem;
-  background: var(--chip)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M208 96l-80 80-80-80' fill='none' stroke='%23857c70' stroke-width='24' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-    no-repeat right 0.65rem center / 0.75rem;
+  padding: 0.2rem 1.3rem 0.2rem 0;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M208 96l-80 80-80-80' fill='none' stroke='%23828389' stroke-width='20' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right center / 0.7rem;
   border: none;
-  border-radius: 999px;
+  border-bottom: 1px solid var(--control);
+  border-radius: 0;
   color: var(--text);
-  font-family: var(--font-sans);
-  font-size-adjust: var(--font-sans-adjust);
-  font-size: 0.9rem;
-  font-weight: 600;
-  outline: none;
+  font-family: var(--font-body);
+  font-size-adjust: var(--font-body-adjust);
+  font-size: 0.98rem;
   cursor: pointer;
 }
 
@@ -647,12 +592,12 @@ a {
    ========================================================= */
 
 .collapsible {
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
 }
 
 /* Closed sections stack tightly, like an index */
 .collapsible:has(> .collapsible-heading > [aria-expanded="false"]) {
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.4rem;
 }
 
 .collapsible-heading {
@@ -665,12 +610,12 @@ a {
   align-items: baseline;
   gap: 0.5rem;
   width: 100%;
-  padding: 0.25rem 0 0.4rem;
+  padding: 0.3rem 0 0.5rem;
   background: none;
   border: none;
   text-align: left;
   cursor: pointer;
-  color: var(--heading);
+  color: var(--text);
   font-family: inherit;
 }
 
@@ -682,10 +627,8 @@ a {
   flex-shrink: 0;
   align-self: center;
   color: var(--text-muted);
-  font-size: 1.05rem;
-  transition:
-    transform 0.15s ease,
-    color 0.15s ease;
+  font-size: 1rem;
+  transition: transform 0.15s ease;
 }
 
 .collapsible-chevron-open {
@@ -700,55 +643,44 @@ a {
 .collapsible-section > .collapsible-heading .collapsible-title {
   font-family: var(--font-display);
   font-size-adjust: var(--font-display-adjust);
-  font-size: 1.6rem;
-  font-weight: 800;
+  font-size: 1.7rem;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
 
 .collapsible-group > .collapsible-heading .collapsible-title {
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: 0.74rem;
+  font-weight: 600;
   color: var(--text-muted);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.12em;
 }
 
-/* Count as a quiet chip beside the heading */
+/* The count, set as an italic aside */
 .collapsible-count {
-  display: inline-block;
-  margin-left: 0.55rem;
-  padding: 0.05rem 0.5rem;
-  border-radius: 999px;
-  background: var(--chip);
-  font-family: var(--font-sans);
-  font-size-adjust: var(--font-sans-adjust);
-  font-feature-settings: "tnum";
+  margin-left: 0.5rem;
+  font-family: var(--font-body);
+  font-size-adjust: var(--font-body-adjust);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1rem;
   color: var(--text-muted);
-  font-size: 0.78rem;
-  font-weight: 700;
   letter-spacing: 0;
-  line-height: 1.5;
   text-transform: none;
-  vertical-align: 0.3em;
-}
-
-.collapsible-group .collapsible-count {
-  vertical-align: 0.05em;
 }
 
 .collapsible-body {
-  margin-top: 0.6rem;
+  margin-top: 0.5rem;
   animation: fade-in 180ms ease-out;
 }
 
 /* =========================================================
-   Releases — one card per book
+   Releases — lines on the page with a calendar column
    ========================================================= */
 
 .release-hint {
+  font-style: italic;
   color: var(--text-muted);
-  font-size: 0.95rem;
   margin-bottom: 0.75rem;
 }
 
@@ -757,11 +689,10 @@ a {
   display: flex;
   align-items: baseline;
   gap: 0.6rem;
-  margin: -0.25rem 0 2rem;
-  padding: 0 0.25rem;
-  font-weight: 600;
+  margin: -0.5rem 0 2.25rem;
+  font-style: italic;
   color: var(--text-muted);
-  --dot: var(--upcoming);
+  --status: var(--accent);
 }
 
 .next-up .status-dot {
@@ -770,117 +701,85 @@ a {
 
 .release-list {
   list-style: none;
-  padding: 0.15rem 1rem 0.15rem 1.35rem;
+  border-top: 1px solid var(--rule);
 }
 
-/* Text, then the ⋯ menu pinned in its own column so it never wraps under
-   the text (its list opens leftward from the right edge). */
+/* Date column, then title and author, then the ⋯ menu pinned in its own
+   column so it never wraps under the text (its list opens leftward). */
 .release-item {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.5rem 0.75rem;
-  padding: 0.85rem 0;
-  border-top: 1px solid var(--border);
+  grid-template-columns: 4.75rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.4rem 1rem;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--rule);
   min-width: 0;
 }
 
 /* Long lists: rows past the first screen skip layout and paint until they
    scroll near. The size stands in until a row has rendered once; it is the
-   content box (padding is added on top): a title line (1.17rem × 1.25), the
-   meta line (0.95rem × 1.5) and a little for the titles that wrap, which
-   averages out at the measured 3.2rem. Paint containment clips overflow,
-   so rows keep 4px of room for the ⋯ button's focus ring (menus themselves
-   are popovers, outside the row). */
+   content box (padding is added on top): a title line (1.2rem × 1.2), the
+   author line (1rem × 1.5) and the gap between, which measures out as the
+   average. Paint containment clips overflow, so the ⋯ button's focus ring
+   is drawn inside it (menus themselves are popovers, outside the row). */
 .release-list > .release-item:nth-child(n + 9) {
   content-visibility: auto;
-  contain-intrinsic-block-size: auto calc(1.17rem * 1.25 + 0.95rem * 1.5 + 0.3rem);
-  padding-inline: 4px;
-  margin-inline: -4px;
+  contain-intrinsic-block-size: auto calc(1.2rem * 1.2 + 1rem * 1.5 + 0.15rem);
 }
 
-.release-item:first-child {
-  border-top: none;
+.release-item .book-menu-button:focus-visible {
+  outline-offset: -2px;
+}
+
+/* The calendar column: "Nov 24" over the year, coloured by status */
+.release-date {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.32rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--status, var(--text-muted));
+  white-space: nowrap;
+}
+
+.release-year {
+  font-weight: 400;
+  color: var(--text-muted);
 }
 
 .release-main {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.1rem;
   min-width: 0;
 }
 
 .release-title {
   font-family: var(--font-display);
   font-size-adjust: var(--font-display-adjust);
-  font-size: 1.17rem;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.005em;
-  color: var(--heading);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
 
-/* Author, then the date with its status dot */
-.release-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.15rem 0.6rem;
-  min-width: 0;
-}
-
 .release-author {
+  font-style: italic;
   color: var(--text-muted);
-  font-size: 0.95rem;
-  font-weight: 500;
   min-width: 0;
 }
 
-.release-date {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  font-feature-settings: "tnum";
-  color: var(--text-muted);
-  white-space: nowrap;
+.release-item .book-menu {
+  margin-top: -0.2rem;
 }
 
-/* Wide screens: the date gets its own column, like a contents page */
-@media (min-width: 601px) {
-  .release-main {
-    display: grid;
-    grid-template-columns: 9rem minmax(0, 1fr);
-    column-gap: 1.25rem;
-    row-gap: 0.1rem;
-    align-items: baseline;
-  }
-
-  .release-meta {
-    display: contents;
-  }
-
-  .release-date {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .release-main > :not(.release-meta),
-  .release-author {
-    grid-column: 2;
-  }
-
-  .release-title {
-    grid-row: 1;
-  }
-}
-
-/* Suggestions: Track / Dismiss sit under the text when there's no room beside it */
+/* Suggestions: Track / Dismiss beside the text, or under it on phones */
 .suggest-actions {
   display: flex;
   gap: 0.4rem;
+  align-self: center;
 }
 
 .suggest-bar {
@@ -889,31 +788,32 @@ a {
   justify-content: space-between;
   gap: 0.75rem;
   flex-wrap: wrap;
-  font-size: 0.9rem;
+  font-style: italic;
   color: var(--text-muted);
   margin-bottom: 0.75rem;
 }
 
 .suggest-link {
   color: var(--text-muted);
-  text-decoration: none;
-  border-bottom: 1px dotted var(--border-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.2em;
 }
 
 .suggest-link:hover {
   color: var(--accent);
-  border-bottom-color: currentColor;
+  text-decoration-color: currentColor;
 }
 
 .hc-hint {
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   color: var(--due);
-  margin-top: 0.35rem;
+  margin-top: 0.3rem;
 }
 
 .hc-hint-use {
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   background: none;
   border: none;
   border-bottom: 1px solid currentColor;
@@ -922,32 +822,33 @@ a {
   cursor: pointer;
 }
 
-
 .state-msg {
   grid-column: 1 / -1;
   text-align: center;
+  font-style: italic;
   color: var(--text-muted);
-  padding: 2.5rem 0;
+  padding: 3rem 0;
 }
 
 .state-msg.error {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.9rem;
+  font-style: normal;
   color: var(--danger);
 }
 
 /* =========================================================
-   Authors — a card per author
+   Authors — entries in two columns, each under a rule
    ========================================================= */
 
 .author-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.85rem;
+  column-gap: 2.5rem;
   align-items: start;
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
 }
 
 @media (min-width: 720px) {
@@ -957,16 +858,17 @@ a {
 }
 
 .author-card {
-  padding: 1.2rem 1.35rem 1.25rem;
+  padding: 1.1rem 0 1.4rem;
+  border-top: 1px solid var(--rule-strong);
   min-width: 0; /* a grid item may not grow past its column */
 }
 
-/* Author cards past the first screen skip layout and paint until they scroll
-   near. Cards list one to several books, so the stand-in is the measured
-   average content height (padding is added on top). */
+/* Author entries past the first screen skip layout and paint until they
+   scroll near. Entries list one to several books, so the stand-in is the
+   measured average content height (padding is added on top). */
 .author-grid > .author-card:nth-child(n + 7) {
   content-visibility: auto;
-  contain-intrinsic-block-size: auto 9rem;
+  contain-intrinsic-block-size: auto 8rem;
 }
 
 /* Name with its menu, then a quiet line of links */
@@ -974,12 +876,12 @@ a {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
-  gap: 0.2rem 0.5rem;
-  margin-bottom: 0.4rem;
+  gap: 0.3rem 0.5rem;
+  margin-bottom: 0.6rem;
 }
 
 .author-header .book-menu {
-  margin: -0.15rem -0.4rem 0 0;
+  margin: -0.1rem -0.4rem 0 0;
 }
 
 .author-name {
@@ -988,10 +890,9 @@ a {
   font-family: var(--font-display);
   font-size-adjust: var(--font-display-adjust);
   font-size: 1.5rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.15;
-  letter-spacing: -0.015em;
-  color: var(--heading);
+  letter-spacing: -0.02em;
 }
 
 .author-links {
@@ -1000,8 +901,8 @@ a {
   flex-wrap: wrap;
   gap: 0.1rem 0;
   min-width: 0;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.7rem;
+  font-weight: 500;
 }
 
 .author-links:empty {
@@ -1018,18 +919,19 @@ a {
 .author-links a + a::before {
   content: "·";
   display: inline-block;
-  margin: 0 0.45rem;
-  color: var(--border-strong);
+  margin: 0 0.5rem;
+  color: var(--rule-strong);
 }
 
 .author-links a:hover {
   color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 
 .book-list {
   list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
 }
 
 .book-item {
@@ -1037,16 +939,6 @@ a {
   justify-content: space-between;
   align-items: flex-start;
   gap: 0.75rem;
-  padding: 0.7rem 0;
-  border-top: 1px solid var(--border);
-}
-
-.book-item:first-child {
-  border-top: none;
-}
-
-.book-item:last-child {
-  padding-bottom: 0.35rem;
 }
 
 .book-main {
@@ -1060,10 +952,9 @@ a {
 .book-title {
   font-family: var(--font-display);
   font-size-adjust: var(--font-display-adjust);
-  font-size: 1.12rem;
-  font-weight: 700;
+  font-size: 1.1rem;
+  font-weight: 600;
   line-height: 1.25;
-  color: var(--heading);
 }
 
 /* Status in words and colour, then the date */
@@ -1072,84 +963,90 @@ a {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.15rem 0.45rem;
-  font-size: 0.9rem;
-  font-feature-settings: "tnum";
   color: var(--text-muted);
 }
 
 .book-status {
-  font-weight: 700;
-  color: var(--dot, var(--undated));
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--status, var(--undated));
 }
 
 .book-date {
-  font-weight: 500;
+  font-size: 0.95rem;
+  font-style: italic;
 }
 
 .book-date::before {
   content: "·";
   margin-right: 0.45rem;
-  color: var(--border-strong);
+  font-style: normal;
+  color: var(--rule-strong);
 }
 
 .no-books {
+  font-style: italic;
   color: var(--text-muted);
 }
 
-/* Authors with nothing announced: a cloud of pills, opened one at a time */
+/* Authors with nothing announced: an index of names, opened one at a time */
 .author-index {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  line-height: 1.9;
+}
+
+.author-index li:not(:last-child)::after {
+  content: "·";
+  margin: 0 0.55rem;
+  color: var(--rule-strong);
 }
 
 .author-index-name {
-  font-family: var(--font-sans);
-  font-size-adjust: var(--font-sans-adjust);
-  font-size: 0.92rem;
-  font-weight: 600;
-  padding: 0.35rem 0.85rem;
-  background: var(--chip);
+  font: inherit;
+  background: none;
   border: none;
-  border-radius: 999px;
+  padding: 0;
   color: var(--text);
   cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
   transition:
-    background 0.15s,
-    color 0.15s;
+    color 0.15s,
+    text-decoration-color 0.15s;
 }
 
-.author-index-name:hover {
-  background: var(--chip-hover);
+.author-index-name:hover,
+.author-index-active {
+  color: var(--accent);
+  text-decoration-color: currentColor;
 }
 
-.author-index-active,
-.author-index-active:hover {
-  background: var(--heading);
-  color: var(--surface);
-}
-
+/* The opened author, set apart on a panel */
 .author-opened {
-  margin: 0.25rem 0 1rem;
+  margin: 0.4rem 0 1.25rem;
+  padding: 0 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
 }
 
-/* No overflow clipping here: the card's ⋯ menu must be able to spill out */
 .author-opened .author-card {
-  border: none;
-  box-shadow: none;
-  border-radius: inherit;
+  border-top: none;
 }
 
+/* A note across the page, between rules */
 .link-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 1rem;
   flex-wrap: wrap;
-  padding: 0.9rem 1rem 0.9rem 1.35rem;
-  margin-bottom: 1.5rem;
-  font-size: 0.95rem;
+  padding: 0.9rem 0;
+  margin-bottom: 2rem;
+  border-block: 1px solid var(--rule);
 }
 
 .link-banner strong {
@@ -1172,8 +1069,8 @@ a {
   list-style: none;
   padding: 0.3rem;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
   box-shadow: 0 10px 28px var(--shadow);
   max-height: 16rem;
   overflow-y: auto;
@@ -1181,10 +1078,9 @@ a {
 
 .author-option {
   padding: 0.45rem 0.65rem;
-  border-radius: 8px;
+  border-radius: 4px;
   color: var(--text);
   font-size: 1rem;
-  font-weight: 400;
   cursor: pointer;
 }
 
@@ -1193,8 +1089,10 @@ a {
 }
 
 .author-option-new {
+  font-family: var(--font-sans);
+  font-size-adjust: var(--font-sans-adjust);
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent);
@@ -1202,7 +1100,7 @@ a {
 }
 
 /* =========================================================
-   Row actions menu: a round button
+   Row actions menu
    ========================================================= */
 
 .book-menu {
@@ -1214,37 +1112,23 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.3rem;
-  height: 2.3rem;
-  background: var(--chip);
+  width: 2rem;
+  height: 2rem;
+  background: none;
   border: none;
-  border-radius: 999px;
-  color: var(--heading);
-  font-size: 1.15rem;
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-size: 1.1rem;
   cursor: pointer;
-  transition: background 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
 
 .book-menu-button:hover,
 .book-menu-button[aria-expanded="true"] {
-  background: var(--chip-hover);
-}
-
-.release-item .book-menu-button,
-.author-header .book-menu-button,
-.book-item .book-menu-button {
-  width: 2rem;
-  height: 2rem;
-  background: none;
-}
-
-.release-item .book-menu-button:hover,
-.release-item .book-menu-button[aria-expanded="true"],
-.author-header .book-menu-button:hover,
-.author-header .book-menu-button[aria-expanded="true"],
-.book-item .book-menu-button:hover,
-.book-item .book-menu-button[aria-expanded="true"] {
-  background: var(--chip);
+  background: var(--surface-hover);
+  color: var(--text);
 }
 
 .book-menu > :first-child {
@@ -1254,12 +1138,12 @@ a {
 /* The list is a popover in the top layer (see ActionMenu.tsx). No display
    here: it would override the browser hiding a closed popover. */
 .book-menu-list {
-  min-width: 10rem;
+  min-width: 11rem;
   padding: 0.35rem;
   color: var(--text);
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
   box-shadow: 0 12px 32px var(--shadow);
   animation: fade-in 120ms ease-out;
 }
@@ -1293,12 +1177,11 @@ a {
 .book-menu-list button {
   font-family: var(--font-sans);
   font-size-adjust: var(--font-sans-adjust);
-  font-size: 0.95rem;
-  font-weight: 500;
+  font-size: 0.92rem;
   text-align: left;
   white-space: nowrap;
-  padding: 0.55rem 0.8rem;
-  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+  border-radius: 4px;
   background: none;
   border: none;
   color: var(--text);
@@ -1313,9 +1196,9 @@ a {
 }
 
 .book-menu-sep {
-  margin: 0.3rem 0.8rem;
+  margin: 0.3rem 0.75rem;
   border: none;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--rule);
 }
 
 /* Choices (theme): label left, tick right */
@@ -1339,14 +1222,16 @@ a {
    Modal
    ========================================================= */
 
-/* A native modal <dialog> (see Modal.tsx), centred by the browser */
+/* A native modal <dialog> (see Modal.tsx). margin: auto restores the
+   browser's centring, which the * reset at the top removes. */
 .modal {
+  margin: auto;
   padding: 0;
   color: var(--text);
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 26px;
-  width: min(100% - 2rem, 460px);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  width: min(100% - 2rem, 480px);
   max-width: none;
   max-height: 90vh;
   box-shadow: 0 24px 60px var(--shadow);
@@ -1377,16 +1262,17 @@ a {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding: 1.35rem 1.25rem 0.5rem 1.5rem;
+  padding: 1.4rem 1.25rem 0.6rem 1.5rem;
 }
 
 .modal-header h2 {
   font-family: var(--font-display);
-  font-size-adjust: var(--font-display-adjust);
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.015em;
-  color: var(--heading);
+  font-size-adjust: var(--font-display-italic-adjust);
+  font-style: italic;
+  font-size: 1.75rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
 .modal-close {
@@ -1396,16 +1282,17 @@ a {
   flex-shrink: 0;
   width: 2.2rem;
   height: 2.2rem;
-  background: var(--chip);
+  background: none;
   border: none;
-  border-radius: 999px;
-  color: var(--text);
-  font-size: 1.1rem;
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-size: 1.2rem;
   cursor: pointer;
 }
 
 .modal-close:hover {
-  background: var(--chip-hover);
+  background: var(--surface-hover);
+  color: var(--text);
 }
 
 .modal-body {
@@ -1420,7 +1307,7 @@ a {
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 1rem;
 }
 
 .crud-form label,
@@ -1428,8 +1315,8 @@ a {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-style: italic;
+  font-size: 0.95rem;
   color: var(--text-muted);
 }
 
@@ -1437,22 +1324,20 @@ a {
 .crud-form select,
 .crud-form textarea,
 .login-form input {
-  padding: 0.6rem 0.8rem;
+  padding: 0.6rem 0.75rem;
   background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--control);
+  border-radius: 4px;
   color: var(--text);
-  font-family: var(--font-sans);
-  font-size-adjust: var(--font-sans-adjust);
+  font-family: var(--font-body);
+  font-size-adjust: var(--font-body-adjust);
+  font-style: normal;
   font-size: 1.05rem;
-  font-weight: 400;
   outline: none;
   transition: border-color 0.15s;
 }
 
 .crud-form textarea {
-  font-family: var(--font-body);
-  font-size-adjust: var(--font-body-adjust);
   line-height: 1.45;
   resize: vertical;
 }
@@ -1468,33 +1353,36 @@ a {
 .crud-form textarea::placeholder,
 .login-form input::placeholder {
   color: var(--text-muted);
+  font-style: italic;
 }
 
 .form-actions {
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;
-  margin-top: 0.35rem;
+  margin-top: 0.4rem;
 }
 
 .form-actions button,
 .login-form button {
-  font-family: var(--font-sans);
-  font-size-adjust: var(--font-sans-adjust);
-  font-size: 0.95rem;
-  font-weight: 700;
-  padding: 0.65rem 1.3rem;
-  border-radius: 999px;
-  border: none;
-  background: var(--heading);
-  color: var(--surface);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.75rem 1.2rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--text);
+  background: var(--text);
+  color: var(--bg);
   cursor: pointer;
-  transition: background 0.15s;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
 }
 
 .form-actions button:hover,
 .login-form button:hover {
-  background: color-mix(in oklab, var(--heading) 85%, var(--surface));
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
 }
 
 .form-actions button:disabled,
@@ -1506,6 +1394,7 @@ a {
 .form-actions .btn-destructive,
 .form-actions .btn-destructive:hover {
   background: var(--danger);
+  border-color: var(--danger);
   color: var(--accent-contrast);
 }
 
@@ -1513,15 +1402,11 @@ a {
   margin-bottom: 1.25rem;
 }
 
-.confirm-text strong {
-  color: var(--heading);
-}
-
 .form-actions .btn-secondary,
 .form-actions .btn-secondary:hover {
-  background: var(--chip);
+  background: none;
+  border-color: var(--control);
   color: var(--text);
-  box-shadow: none;
 }
 
 .form-row {
@@ -1559,7 +1444,7 @@ a {
 
 .modal:has(.link-overview),
 .modal:has(.link-queue) {
-  width: min(100% - 2rem, 620px);
+  width: min(100% - 2rem, 640px);
 }
 
 .link-intro,
@@ -1581,15 +1466,17 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.8rem 0;
-  border-top: 1px solid var(--border);
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--rule);
   counter-increment: step;
 }
 
 .link-steps li > div::before {
   content: counter(step) ". ";
-  font-weight: 700;
-  color: var(--heading);
+  font-family: var(--font-display);
+  font-size-adjust: var(--font-display-adjust);
+  font-weight: 600;
+  color: var(--accent);
 }
 
 .link-steps .btn-small {
@@ -1597,8 +1484,10 @@ a {
 }
 
 .link-progress {
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-size-adjust: var(--font-sans-adjust);
+  font-size: 0.8rem;
+  font-weight: 500;
   color: var(--text-muted);
   font-feature-settings: "tnum";
   margin: 0.5rem 0;
@@ -1606,21 +1495,22 @@ a {
 
 .link-message {
   margin-top: 0.5rem;
-  color: var(--upcoming);
+  color: var(--accent);
 }
 
 .link-author {
   font-family: var(--font-display);
   font-size-adjust: var(--font-display-adjust);
-  font-size: 1.5rem;
-  font-weight: 800;
+  font-size: 1.55rem;
+  font-weight: 600;
   line-height: 1.2;
-  color: var(--heading);
+  letter-spacing: -0.02em;
 }
 
 .link-tracked {
+  font-style: italic;
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   margin-top: 0.15rem;
 }
 
@@ -1633,10 +1523,10 @@ a {
 .link-search input {
   flex: 1;
   min-width: 0;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 0.75rem;
   background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  border: 1px solid var(--control);
+  border-radius: 4px;
   color: var(--text);
   font: inherit;
   outline: none;
@@ -1649,27 +1539,26 @@ a {
 /* Segmented control (Author / Series) */
 .link-mode {
   display: inline-flex;
-  gap: 0.2rem;
-  padding: 0.2rem;
-  border-radius: 999px;
-  background: var(--chip);
+  gap: 1.25rem;
   margin: 0.75rem 0 0.4rem;
+  border-bottom: 1px solid var(--rule);
 }
 
 .theme-option {
   font-family: var(--font-sans);
   font-size-adjust: var(--font-sans-adjust);
-  font-size: 0.88rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  padding: 0.3rem 0.9rem;
-  border-radius: 999px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.4rem 0;
   background: none;
   border: none;
   color: var(--text-muted);
   cursor: pointer;
   transition:
-    background 0.15s,
-    color 0.15s;
+    color 0.15s,
+    box-shadow 0.15s;
 }
 
 .theme-option:hover {
@@ -1678,9 +1567,8 @@ a {
 
 .theme-option-active,
 .theme-option-active:hover {
-  background: var(--surface);
-  color: var(--heading);
-  box-shadow: 0 1px 3px var(--shadow);
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--accent);
 }
 
 .series-chips {
@@ -1695,12 +1583,11 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.2rem 0.3rem 0.2rem 0.7rem;
-  border-radius: 999px;
-  background: color-mix(in oklab, var(--accent) 14%, var(--surface));
+  padding: 0.15rem 0.3rem 0.15rem 0.6rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
   color: var(--accent);
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.95rem;
 }
 
 .series-chips button {
@@ -1736,7 +1623,7 @@ a {
   align-items: center;
   gap: 0.8rem;
   padding: 0.6rem 0;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--rule);
 }
 
 .candidate:first-child {
@@ -1748,13 +1635,12 @@ a {
   height: 56px;
   flex-shrink: 0;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 3px;
   background: var(--surface-hover);
 }
 
 .candidate-photo-empty {
   display: block;
-  background: var(--chip);
 }
 
 .candidate-main {
@@ -1765,18 +1651,24 @@ a {
 }
 
 .candidate-name {
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size-adjust: var(--font-display-adjust);
+  font-weight: 600;
 }
 
 .candidate-count {
+  font-family: var(--font-body);
+  font-size-adjust: var(--font-body-adjust);
+  font-style: italic;
   font-weight: 400;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   color: var(--text-muted);
   margin-left: 0.3rem;
 }
 
 .candidate-books {
-  font-size: 0.88rem;
+  font-size: 0.92rem;
+  font-style: italic;
   color: var(--text-muted);
   overflow-wrap: anywhere;
 }
@@ -1787,7 +1679,7 @@ a {
   gap: 0.5rem;
   margin-top: 0.9rem;
   padding-top: 0.75rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--rule);
 }
 
 /* =========================================================
@@ -1799,17 +1691,16 @@ a {
 .toast {
   inset: auto;
   left: 50%;
-  bottom: calc(1.25rem + var(--tabbar-space));
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
   translate: -50% 0;
   margin: 0;
   width: max-content;
   max-width: calc(100vw - 2rem);
   border: none;
-  padding: 0.6rem 0.6rem 0.6rem 1.2rem;
-  background: var(--heading);
-  color: var(--surface);
-  /* A full pill on one line, still tidy when a long title wraps */
-  border-radius: 1.4rem;
+  padding: 0.65rem 0.65rem 0.65rem 1.1rem;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: var(--radius);
   box-shadow: 0 12px 32px var(--shadow);
   animation: fade-in 160ms ease-out;
 }
@@ -1827,27 +1718,31 @@ a {
   color: var(--accent-contrast);
 }
 
-.toast-error .toast-undo:hover {
-  background: var(--accent-contrast);
-  color: var(--danger);
-}
-
 .toast-undo {
   font-family: var(--font-sans);
   font-size-adjust: var(--font-sans-adjust);
-  font-size: 0.88rem;
-  font-weight: 700;
-  background: color-mix(in oklab, var(--surface) 18%, transparent);
-  border: none;
-  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: none;
+  border: 1px solid currentColor;
+  border-radius: 4px;
   color: inherit;
-  padding: 0.35rem 0.9rem;
+  padding: 0.4rem 0.75rem;
   cursor: pointer;
 }
 
 .toast-undo:hover {
-  background: var(--surface);
-  color: var(--heading);
+  background: var(--bg);
+  border-color: var(--bg);
+  color: var(--text);
+}
+
+.toast-error .toast-undo:hover {
+  background: var(--accent-contrast);
+  border-color: var(--accent-contrast);
+  color: var(--danger);
 }
 
 /* =========================================================
@@ -1855,18 +1750,14 @@ a {
    ========================================================= */
 
 @media (max-width: 600px) {
-  :root {
-    /* Room kept clear for the floating tab bar */
-    --tabbar-space: calc(5rem + env(safe-area-inset-bottom));
-  }
-
   .app {
-    padding-left: 1rem;
-    padding-right: 1rem;
+    padding-top: calc(1.6rem + env(safe-area-inset-top));
+    padding-left: max(1.1rem, env(safe-area-inset-left));
+    padding-right: max(1.1rem, env(safe-area-inset-right));
   }
 
   .masthead {
-    margin-bottom: 1.4rem;
+    margin-bottom: 1.25rem;
   }
 
   .masthead-actions {
@@ -1875,85 +1766,45 @@ a {
     padding-top: 0.2rem;
   }
 
-  .icon-btn {
-    width: 2.45rem;
-    height: 2.45rem;
-    font-size: 1.5rem;
-  }
-
   /* The first screen is for the books; the title already says where you are */
   .subtitle {
     display: none;
   }
 
-  .tabbar {
-    position: fixed;
-    top: auto;
-    left: 0;
-    right: 0;
-    bottom: calc(0.75rem + env(safe-area-inset-bottom));
-    justify-content: center;
-    margin: 0;
-    padding: 0 1rem;
+  .dateline {
+    font-size: 1rem;
+    margin-top: 0.45rem;
   }
 
-  /* Content fades into the page before it reaches the bar */
-  .tabbar::before {
-    content: "";
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: -1;
-    height: calc(8.5rem + env(safe-area-inset-bottom));
-    background: linear-gradient(to bottom, transparent, var(--bg) 45%);
+  .tabbar {
+    margin-bottom: 1.5rem;
   }
 
   .btn-small {
-    padding: 0.55rem 1rem;
-  }
-
-  .tabs {
-    width: min(100%, 26rem);
-    justify-content: space-between;
-    padding: 0.35rem;
-  }
-
-  .tab {
-    flex: 1;
-    flex-direction: column;
-    gap: 0.1rem;
-    padding: 0.45rem 0.5rem 0.4rem;
-    font-size: 0.8rem;
-  }
-
-  .tab-icon {
-    font-size: 1.6rem;
-  }
-
-  .release-list {
-    padding: 0.1rem 0.85rem 0.1rem 1.15rem;
-  }
-
-  .release-item {
-    padding: 0.75rem 0;
+    padding: 0.6rem 0.9rem;
   }
 
   .collapsible-section > .collapsible-heading .collapsible-title {
-    font-size: 1.4rem;
+    font-size: 1.45rem;
+  }
+
+  .release-item {
+    grid-template-columns: 3.9rem minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+    padding: 0.85rem 0;
+  }
+
+  .release-title {
+    font-size: 1.12rem;
   }
 
   /* Track / Dismiss go under the text */
-  .suggest-item {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .author-card {
-    padding: 0.95rem 1rem 0.85rem 1.15rem;
+  .suggest-actions {
+    grid-column: 2 / -1;
   }
 
   .author-name {
-    font-size: 1.3rem;
+    font-size: 1.35rem;
   }
 
   /* iOS Safari zooms into any field under 16px when it's focused */
@@ -1967,11 +1818,7 @@ a {
   }
 
   .filter-row {
-    gap: 0.5rem;
-  }
-
-  .author-grid {
-    gap: 0.65rem;
+    gap: 0.5rem 1.25rem;
   }
 
   .form-row {
@@ -1983,7 +1830,7 @@ a {
     width: 100%;
     margin: auto auto 0;
     max-height: 92vh;
-    border-radius: 26px 26px 0 0;
+    border-radius: 12px 12px 0 0;
     border-bottom: none;
     padding-bottom: env(safe-area-inset-bottom);
   }

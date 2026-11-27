@@ -1,9 +1,9 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Fonts the first screen renders with: Besley (titles) and Atkinson (interface).
-// Libron only sets prose further down, so it is left to load on demand.
-const PRELOAD_FONTS = ['Besley.woff2', 'AtkinsonHyperlegibleNext.woff2']
+// Fonts most of the first screen is set in: Fraunces (titles) and Schibsted
+// Grotesk (dates and labels). The italic and text faces load on demand.
+const PRELOAD_FONTS = ['fraunces-latin-opsz-normal.woff2', 'schibsted-grotesk-latin-wght-normal.woff2']
 
 // Preload those fonts so they are fetched with the HTML instead of only after
 // the CSS is parsed. Vite gives them hashed names, hence a plugin rather than

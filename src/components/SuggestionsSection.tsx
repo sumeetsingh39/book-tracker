@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { supabase } from '../lib/supabase'
-import { bucketOf, formatRelease } from '../lib/release'
+import { bucketOf } from '../lib/release'
 import { hardcoverBookUrl } from '../lib/hardcover'
 import { CollapsibleSection } from './CollapsibleSection'
 import { useErrorToast, useToast } from './Toast'
+import { ReleaseDate } from './ReleaseDate'
 import type { Book, Suggestion } from '../lib/types'
 
 interface SuggestionsSectionProps {
@@ -60,29 +61,24 @@ export function SuggestionsSection({
 
   const row = (s: Suggestion) => (
     <li key={s.id} className={`release-item suggest-item release-${suggestionBucket(s)}`}>
+      <ReleaseDate date={s.release_date} precision={s.date_precision} />
       <div className="release-main">
         <span className="release-title">{s.title}</span>
-        <span className="release-meta">
-          <span className="release-author">
-            {s.authors?.name}
-            {s.hardcover_slug && (
-              <>
-                {' · '}
-                <a
-                  className="suggest-link"
-                  href={hardcoverBookUrl(s.hardcover_slug)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {s.readers} {s.readers === 1 ? 'reader' : 'readers'} on Hardcover
-                </a>
-              </>
-            )}
-          </span>
-          <span className="release-date">
-            <span className="status-dot" aria-hidden />
-            {formatRelease(s.release_date, s.date_precision)}
-          </span>
+        <span className="release-author">
+          {s.authors?.name}
+          {s.hardcover_slug && (
+            <>
+              {' · '}
+              <a
+                className="suggest-link"
+                href={hardcoverBookUrl(s.hardcover_slug)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {s.readers} {s.readers === 1 ? 'reader' : 'readers'} on Hardcover
+              </a>
+            </>
+          )}
         </span>
       </div>
       <div className="suggest-actions">

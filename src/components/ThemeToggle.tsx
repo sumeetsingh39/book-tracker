@@ -23,7 +23,7 @@ export function ThemeToggle({ pref, setPref }: { pref: ThemePref; setPref: (p: T
       title={`Theme: ${current.label}`}
       onClick={() => setPref(next.value)}
     >
-      <current.Icon aria-hidden />
+      <current.Icon weight="light" aria-hidden />
     </button>
   )
 }

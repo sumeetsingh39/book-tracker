@@ -7,6 +7,7 @@ import { CollapsibleSection } from './CollapsibleSection'
 import { BookActions } from './BookActions'
 import { BookForm } from './BookForm'
 import { Modal } from './Modal'
+import { ReleaseDate } from './ReleaseDate'
 import { describeError, useErrorToast, useToast } from './Toast'
 import {
   BUCKETS,
@@ -154,15 +155,10 @@ export const ReleasesPage = forwardRef<ReleasesPageHandle, ReleasesPageProps>(
               : undefined
             return (
               <li key={book.id} className={`release-item release-${group.value}`}>
+                <ReleaseDate date={book.release_date} precision={book.date_precision} />
                 <div className="release-main">
                   <span className="release-title">{book.title}</span>
-                  <span className="release-meta">
-                    <span className="release-author">{authorName}</span>
-                    <span className="release-date">
-                      <span className="status-dot" aria-hidden />
-                      {formatRelease(book.release_date, book.date_precision)}
-                    </span>
-                  </span>
+                  <span className="release-author">{authorName}</span>
                   {isLoggedIn && hardcoverDiffers(book, hc) && (
                     <span className="hc-hint">
                       Hardcover says {formatRelease(hc.release_date, hc.date_precision)}

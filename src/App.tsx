@@ -6,13 +6,7 @@ import { THEME_OPTIONS, ThemeToggle } from "./components/ThemeToggle";
 import { useToast } from "./components/Toast";
 import { useTheme } from "./hooks/useTheme";
 import { ActionMenu } from "./components/ActionMenu";
-import {
-  CalendarBlank,
-  Feather,
-  Plus,
-  UserCircle,
-  type Icon,
-} from "@phosphor-icons/react";
+import { Plus, UserCircle } from "@phosphor-icons/react";
 import { AuthorsPage, type AuthorsPageHandle } from "./components/AuthorsPage";
 import {
   ReleasesPage,
@@ -26,22 +20,21 @@ const TAB_STORAGE_KEY = "activeTab";
 
 const today = new Date().toLocaleDateString("en-US", {
   weekday: "long",
-  month: "short",
+  month: "long",
   day: "numeric",
+  year: "numeric",
 });
 
-const TABS: { value: Tab; label: string; tagline: string; Icon: Icon }[] = [
+const TABS: { value: Tab; label: string; tagline: string }[] = [
   {
     value: "releases",
     label: "Releases",
     tagline: "What’s coming from authors you follow.",
-    Icon: CalendarBlank,
   },
   {
     value: "authors",
     label: "Authors",
     tagline: "Everyone you’re keeping an eye on.",
-    Icon: Feather,
   },
 ];
 
@@ -145,7 +138,7 @@ function App() {
                   <ActionMenu
                     label="Add"
                     buttonClassName="icon-btn"
-                    icon={<Plus aria-hidden />}
+                    icon={<Plus weight="light" aria-hidden />}
                     actions={[
                       { label: "Add book", onSelect: () => authorsRef.current?.openAddBook() },
                       { label: "Add author", onSelect: () => authorsRef.current?.openAddAuthor() },
@@ -158,7 +151,7 @@ function App() {
                     title="Add book"
                     onClick={() => releasesRef.current?.openAddBook()}
                   >
-                    <Plus aria-hidden />
+                    <Plus weight="light" aria-hidden />
                   </button>
                 )}
               </>
@@ -170,7 +163,7 @@ function App() {
                 <ActionMenu
                   label="Account"
                   buttonClassName="icon-btn"
-                  icon={<UserCircle aria-hidden />}
+                  icon={<UserCircle weight="light" aria-hidden />}
                   actions={[
                     {
                       label: refreshing ? "Reloading…" : "Reload books",
@@ -195,7 +188,7 @@ function App() {
                     title="Sign in"
                     onClick={() => setShowLogin(true)}
                   >
-                    <UserCircle aria-hidden />
+                    <UserCircle weight="light" aria-hidden />
                   </button>
                 </>
               ))}
@@ -207,7 +200,7 @@ function App() {
 
       <nav className="tabbar" aria-label="Sections">
         <div className="tabs" role="tablist" onKeyDown={onTabKey}>
-          {TABS.map(({ value, label, Icon }) => (
+          {TABS.map(({ value, label }) => (
             <button
               key={value}
               id={`tab-${value}`}
@@ -219,15 +212,12 @@ function App() {
               className={`tab ${tab === value ? "tab-active" : ""}`}
               onClick={() => switchTab(value)}
             >
-              <span className="tab-icon">
-                <Icon weight={tab === value ? "fill" : "regular"} aria-hidden />
-                {value === "releases" && dueCount > 0 && (
-                  <span className="tab-badge" title={`${dueCount} due`}>
-                    {dueCount}
-                  </span>
-                )}
-              </span>
               {label}
+              {value === "releases" && dueCount > 0 && (
+                <span className="tab-badge" title={`${dueCount} due`}>
+                  {dueCount}
+                </span>
+              )}
             </button>
           ))}
         </div>
