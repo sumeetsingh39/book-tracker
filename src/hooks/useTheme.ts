@@ -16,7 +16,11 @@ function readPref(): ThemePref {
 }
 
 function apply(pref: ThemePref) {
+  // "light dark" follows the system; CSS maps the meta onto color-scheme.
+  const colorScheme = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')
+  if (colorScheme) colorScheme.content = pref === 'system' ? 'light dark' : pref
   const dark = pref === 'dark' || (pref === 'system' && darkQuery().matches)
+  // For browsers without light-dark() (see the @supports block in App.css).
   document.documentElement.dataset.theme = dark ? 'dark' : 'light'
   // Browser chrome (the phone's status bar) follows the chosen theme, not
   // only the system one. Keep in step with --bg in App.css.
@@ -36,6 +40,15 @@ export function useTheme() {
     mq.addEventListener('change', onChange)
     return () => mq.removeEventListener('change', onChange)
   }, [pref])
+
+  // A choice made in another tab applies here too.
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY || e.key === null) setPrefState(readPref())
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
 
   const setPref = useCallback((next: ThemePref) => {
     try {

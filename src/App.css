@@ -55,68 +55,117 @@
   padding: 0;
 }
 
-/* Light: warm paper, white cards, green-black ink, rust accent */
+/* Light: warm paper, white cards, green-black ink, rust accent.
+   Dark: the same room with the lamp on. Each colour is light-dark(light, dark)
+   and follows color-scheme, which <meta name="color-scheme"> sets: "light dark"
+   follows the system, "light" or "dark" pins a choice (see useTheme). */
 :root {
-  --bg: #efebe4;
-  --surface: #fbfaf6;
-  --surface-hover: #f3f0e9;
-  --chip: #e8e3d9;
-  --chip-hover: #ddd7cb;
-  --heading: #1c3326;
-  --text: #2a2b27;
-  --text-muted: #6c675f;
-  --border: #e4ded3;
-  --border-strong: #c9c1b3;
-  --accent: #9c3f22;
-  --accent-contrast: #fbfaf6;
+  --bg: light-dark(#efebe4, #131513);
+  --surface: light-dark(#fbfaf6, #1c1f1c);
+  --surface-hover: light-dark(#f3f0e9, #242824);
+  --chip: light-dark(#e8e3d9, #2a2e2a);
+  --chip-hover: light-dark(#ddd7cb, #343933);
+  --heading: light-dark(#1c3326, #e3ead9);
+  --text: light-dark(#2a2b27, #e4e0d6);
+  --text-muted: light-dark(#6c675f, #a29c91);
+  --border: light-dark(#e4ded3, #2c302c);
+  --border-strong: light-dark(#c9c1b3, #454a44);
+  --accent: light-dark(#9c3f22, #e38c66);
+  --accent-contrast: light-dark(#fbfaf6, #131513);
   /* Status: due needs you (rust), overdue is waiting (ochre), soon is
-     green, later and undated recede. All ≥4.5:1 on --surface. */
+     green, later and undated recede. All ≥4.5:1 on --surface in both themes. */
   --due: var(--accent);
-  --overdue: #86621a;
-  --upcoming: #3a6845;
-  --soon: #5b7a5f;
-  --undated: #6f685e;
-  --danger: #b42a1f;
-  --glass: rgba(251, 250, 246, 0.92);
-  --glass-border: rgba(255, 255, 255, 0.7);
-  --shadow: rgba(60, 50, 35, 0.14);
-  --shadow-soft: 0 1px 2px rgba(60, 50, 35, 0.06), 0 4px 14px rgba(60, 50, 35, 0.06);
-  --backdrop: rgba(30, 28, 22, 0.4);
+  --overdue: light-dark(#86621a, #d4b06a);
+  --upcoming: light-dark(#3a6845, #8fbf88);
+  --soon: light-dark(#5b7a5f, #9fb59a);
+  --undated: light-dark(#6f685e, #a29c91);
+  --danger: light-dark(#b42a1f, #f07a6a);
+  --glass: light-dark(rgba(251, 250, 246, 0.92), rgba(32, 36, 32, 0.92));
+  --glass-border: light-dark(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.08));
+  --shadow: light-dark(rgba(60, 50, 35, 0.14), rgba(0, 0, 0, 0.5));
+  --shadow-soft-near: light-dark(rgba(60, 50, 35, 0.06), rgba(0, 0, 0, 0.3));
+  --shadow-soft-far: light-dark(rgba(60, 50, 35, 0.06), rgba(0, 0, 0, 0.2));
+  --shadow-soft: 0 1px 2px var(--shadow-soft-near), 0 4px 14px var(--shadow-soft-far);
+  --backdrop: light-dark(rgba(30, 28, 22, 0.4), rgba(0, 0, 0, 0.6));
   --font-display: "Besley", "Clarendon", Rockwell, Georgia, serif;
   --font-body: "Libron", "Newsreader", Georgia, serif;
   --font-sans: "Atkinson Hyperlegible Next", "NV Legible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Each web font's x-height ratio (measured). Paired with every font-family
+     below as font-size-adjust, so a fallback shown while the font loads is
+     scaled to the same x-height and the swap doesn't shift the layout. */
+  --font-display-adjust: 0.52;
+  --font-body-adjust: 0.535;
+  --font-sans-adjust: 0.5;
   --radius: 22px;
   --radius-sm: 12px;
   --tabbar-space: 0px;
+  color-scheme: light dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
   color-scheme: light;
 }
 
-/* Dark: the same room with the lamp on */
-:root[data-theme="dark"] {
-  --bg: #131513;
-  --surface: #1c1f1c;
-  --surface-hover: #242824;
-  --chip: #2a2e2a;
-  --chip-hover: #343933;
-  --heading: #e3ead9;
-  --text: #e4e0d6;
-  --text-muted: #a29c91;
-  --border: #2c302c;
-  --border-strong: #454a44;
-  --accent: #e38c66;
-  --accent-contrast: #131513;
-  --due: var(--accent);
-  --overdue: #d4b06a;
-  --upcoming: #8fbf88;
-  --soon: #9fb59a;
-  --undated: #a29c91;
-  --danger: #f07a6a;
-  --glass: rgba(32, 36, 32, 0.92);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --shadow: rgba(0, 0, 0, 0.5);
-  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.2);
-  --backdrop: rgba(0, 0, 0, 0.6);
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
+}
+
+/* Browsers without light-dark() (before mid-2024) take plain values, keyed
+   off the data-theme attribute index.html and useTheme also set. */
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --bg: #efebe4;
+    --surface: #fbfaf6;
+    --surface-hover: #f3f0e9;
+    --chip: #e8e3d9;
+    --chip-hover: #ddd7cb;
+    --heading: #1c3326;
+    --text: #2a2b27;
+    --text-muted: #6c675f;
+    --border: #e4ded3;
+    --border-strong: #c9c1b3;
+    --accent: #9c3f22;
+    --accent-contrast: #fbfaf6;
+    --overdue: #86621a;
+    --upcoming: #3a6845;
+    --soon: #5b7a5f;
+    --undated: #6f685e;
+    --danger: #b42a1f;
+    --glass: rgba(251, 250, 246, 0.92);
+    --glass-border: rgba(255, 255, 255, 0.7);
+    --shadow: rgba(60, 50, 35, 0.14);
+    --shadow-soft-near: rgba(60, 50, 35, 0.06);
+    --shadow-soft-far: rgba(60, 50, 35, 0.06);
+    --backdrop: rgba(30, 28, 22, 0.4);
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #131513;
+    --surface: #1c1f1c;
+    --surface-hover: #242824;
+    --chip: #2a2e2a;
+    --chip-hover: #343933;
+    --heading: #e3ead9;
+    --text: #e4e0d6;
+    --text-muted: #a29c91;
+    --border: #2c302c;
+    --border-strong: #454a44;
+    --accent: #e38c66;
+    --accent-contrast: #131513;
+    --overdue: #d4b06a;
+    --upcoming: #8fbf88;
+    --soon: #9fb59a;
+    --undated: #a29c91;
+    --danger: #f07a6a;
+    --glass: rgba(32, 36, 32, 0.92);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --shadow: rgba(0, 0, 0, 0.5);
+    --shadow-soft-near: rgba(0, 0, 0, 0.3);
+    --shadow-soft-far: rgba(0, 0, 0, 0.2);
+    --backdrop: rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
 }
 
 @keyframes fade-in {
@@ -162,6 +211,7 @@ html {
 
 body {
   font-family: var(--font-sans);
+  font-size-adjust: var(--font-sans-adjust);
   font-size: 1.05rem;
   background: var(--bg);
   color: var(--text);
@@ -197,6 +247,17 @@ select {
 
 a {
   color: inherit;
+}
+
+/* Read by screen readers, not shown */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Status: a dot that takes its colour from --dot; undated is a hollow ring */
@@ -262,6 +323,7 @@ a {
 
 .masthead-title {
   font-family: var(--font-display);
+  font-size-adjust: var(--font-display-adjust);
   font-size: clamp(2.3rem, 9vw, 3.4rem);
   font-weight: 800;
   line-height: 1.05;
@@ -287,6 +349,7 @@ a {
 
 .subtitle {
   font-family: var(--font-body);
+  font-size-adjust: var(--font-body-adjust);
   font-style: italic;
   font-size: 1.15rem;
   color: var(--text-muted);
@@ -378,6 +441,7 @@ a {
   align-items: center;
   gap: 0.45rem;
   font-family: var(--font-sans);
+  font-size-adjust: var(--font-sans-adjust);
   font-size: 0.95rem;
   font-weight: 700;
   padding: 0.5rem 1.05rem 0.5rem 0.85rem;
@@ -442,6 +506,7 @@ a {
   align-items: center;
   gap: 0.3em;
   font-family: var(--font-sans);
+  font-size-adjust: var(--font-sans-adjust);
   font-size: 0.9rem;
   font-weight: 600;
   padding: 0.4rem 0.9rem;
@@ -516,6 +581,7 @@ a {
   box-shadow: var(--shadow-soft);
   color: var(--text);
   font-family: var(--font-sans);
+  font-size-adjust: var(--font-sans-adjust);
   font-size: 1.05rem;
   outline: none;
   transition: border-color 0.15s;
@@ -565,6 +631,7 @@ a {
   border-radius: 999px;
   color: var(--text);
   font-family: var(--font-sans);
+  font-size-adjust: var(--font-sans-adjust);
   font-size: 0.9rem;
   font-weight: 600;
   outline: none;
@@ -632,6 +699,7 @@ a {
 
 .collapsible-section > .collapsible-heading .collapsible-title {
   font-family: var(--font-display);
+  font-size-adjust: var(--font-display-adjust);
   font-size: 1.6rem;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -654,6 +722,7 @@ a {
   border-radius: 999px;
   background: var(--chip);
   font-family: var(--font-sans);
+  font-size-adjust: var(--font-sans-adjust);
   font-feature-settings: "tnum";
   color: var(--text-muted);
   font-size: 0.78rem;
@@ -716,6 +785,20 @@ a {
   min-width: 0;
 }
 
+/* Long lists: rows past the first screen skip layout and paint until they
+   scroll near. The size stands in until a row has rendered once; it is the
+   content box (padding is added on top): a title line (1.17rem × 1.25), the
+   meta line (0.95rem × 1.5) and a little for the titles that wrap, which
+   averages out at the measured 3.2rem. Paint containment clips overflow,
+   so rows keep 4px of room for the ⋯ button's focus ring (menus themselves
+   are popovers, outside the row). */
+.release-list > .release-item:nth-child(n + 9) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto calc(1.17rem * 1.25 + 0.95rem * 1.5 + 0.3rem);
+  padding-inline: 4px;
+  margin-inline: -4px;
+}
+
 .release-item:first-child {
   border-top: none;
 }
@@ -729,6 +812,7 @@ a {
 
 .release-title {
   font-family: var(--font-display);
+  font-size-adjust: var(--font-display-adjust);
   font-size: 1.17rem;
   font-weight: 700;
   line-height: 1.25;
@@ -877,6 +961,14 @@ a {
   min-width: 0; /* a grid item may not grow past its column */
 }
 
+/* Author cards past the first screen skip layout and paint until they scroll
+   near. Cards list one to several books, so the stand-in is the measured
+   average content height (padding is added on top). */
+.author-grid > .author-card:nth-child(n + 7) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 9rem;
+}
+
 /* Name with its menu, then a quiet line of links */
 .author-header {
   display: grid;
@@ -894,6 +986,7 @@ a {
   min-width: 0;
   overflow-wrap: anywhere;
   font-family: var(--font-display);
+  font-size-adjust: var(--font-display-adjust);
   font-size: 1.5rem;
   font-weight: 800;
   line-height: 1.15;
@@ -966,6 +1059,7 @@ a {
 
 .book-title {
   font-family: var(--font-display);
+  font-size-adjust: var(--font-display-adjust);
   font-size: 1.12rem;
   font-weight: 700;
   line-height: 1.25;
@@ -1012,6 +1106,7 @@ a {
 
 .author-index-name {
   font-family: var(--font-sans);
+  font-size-adjust: var(--font-sans-adjust);
   font-size: 0.92rem;
   font-weight: 600;
   padding: 0.35rem 0.85rem;
@@ -1152,15 +1247,16 @@ a {
   background: var(--chip);
 }
 
+.book-menu > :first-child {
+  anchor-name: var(--menu-anchor);
+}
+
+/* The list is a popover in the top layer (see ActionMenu.tsx). No display
+   here: it would override the browser hiding a closed popover. */
 .book-menu-list {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  z-index: 30;
-  display: flex;
-  flex-direction: column;
   min-width: 10rem;
   padding: 0.35rem;
+  color: var(--text);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -1168,18 +1264,35 @@ a {
   animation: fade-in 120ms ease-out;
 }
 
-.book-menu-list.book-menu-up {
-  top: auto;
-  bottom: calc(100% + 6px);
+/* Tethered to its button: below it, running leftward from its right edge,
+   flipping when it would leave the screen. */
+@supports (position-area: block-end) {
+  .book-menu-list {
+    inset: auto;
+    margin: 6px 0;
+    position-anchor: var(--menu-anchor);
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
 }
 
-.book-menu-list.book-menu-left {
-  right: auto;
-  left: 0;
+/* No anchor positioning: ActionMenu sets top and left from script */
+@supports not (position-area: block-end) {
+  .book-menu-list {
+    inset: auto;
+    margin: 0;
+  }
+}
+
+.book-menu-list [focusgroup],
+.book-menu-list [role="group"] {
+  display: flex;
+  flex-direction: column;
 }
 
 .book-menu-list button {
   font-family: var(--font-sans);
+  font-size-adjust: var(--font-sans-adjust);
   font-size: 0.95rem;
   font-weight: 500;
   text-align: left;
@@ -1192,25 +1305,17 @@ a {
   cursor: pointer;
 }
 
+/* Pointer hover focuses the item without a ring, so the two look the same */
 .book-menu-list button:hover,
-.book-menu-list button:focus-visible {
+.book-menu-list button:focus {
   background: var(--surface-hover);
   outline: none;
 }
 
-.book-menu-list .book-menu-divider {
-  position: relative;
-  margin-top: 0.4rem;
-}
-
-.book-menu-list .book-menu-divider::before {
-  content: "";
-  position: absolute;
-  top: -0.25rem;
-  left: 0.8rem;
-  right: 0.8rem;
-  height: 1px;
-  background: var(--border);
+.book-menu-sep {
+  margin: 0.3rem 0.8rem;
+  border: none;
+  border-top: 1px solid var(--border);
 }
 
 /* Choices (theme): label left, tick right */
@@ -1234,27 +1339,37 @@ a {
    Modal
    ========================================================= */
 
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: var(--backdrop);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-  animation: fade-in 150ms ease-out;
-}
-
+/* A native modal <dialog> (see Modal.tsx), centred by the browser */
 .modal {
+  padding: 0;
+  color: var(--text);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 26px;
-  width: 100%;
-  max-width: 460px;
+  width: min(100% - 2rem, 460px);
+  max-width: none;
   max-height: 90vh;
-  overflow-y: auto;
   box-shadow: 0 24px 60px var(--shadow);
+}
+
+.modal[open] {
+  animation: fade-in 150ms ease-out;
+}
+
+.modal::backdrop {
+  background: var(--backdrop);
+  animation: fade-in 150ms ease-out;
+}
+
+/* Scrolling inside the dialog or over its backdrop must not scroll the page
+   behind it (no overflow lock on <body> needed) */
+.modal:modal {
+  overscroll-behavior: contain;
+}
+
+.modal::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .modal-header {
@@ -1267,6 +1382,7 @@ a {
 
 .modal-header h2 {
   font-family: var(--font-display);
+  font-size-adjust: var(--font-display-adjust);
   font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: -0.015em;
@@ -1307,7 +1423,8 @@ a {
   gap: 0.95rem;
 }
 
-.crud-form label {
+.crud-form label,
+.login-form label {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
@@ -1326,6 +1443,7 @@ a {
   border-radius: var(--radius-sm);
   color: var(--text);
   font-family: var(--font-sans);
+  font-size-adjust: var(--font-sans-adjust);
   font-size: 1.05rem;
   font-weight: 400;
   outline: none;
@@ -1334,6 +1452,7 @@ a {
 
 .crud-form textarea {
   font-family: var(--font-body);
+  font-size-adjust: var(--font-body-adjust);
   line-height: 1.45;
   resize: vertical;
 }
@@ -1361,6 +1480,7 @@ a {
 .form-actions button,
 .login-form button {
   font-family: var(--font-sans);
+  font-size-adjust: var(--font-sans-adjust);
   font-size: 0.95rem;
   font-weight: 700;
   padding: 0.65rem 1.3rem;
@@ -1439,7 +1559,7 @@ a {
 
 .modal:has(.link-overview),
 .modal:has(.link-queue) {
-  max-width: 620px;
+  width: min(100% - 2rem, 620px);
 }
 
 .link-intro,
@@ -1491,6 +1611,7 @@ a {
 
 .link-author {
   font-family: var(--font-display);
+  font-size-adjust: var(--font-display-adjust);
   font-size: 1.5rem;
   font-weight: 800;
   line-height: 1.2;
@@ -1537,6 +1658,7 @@ a {
 
 .theme-option {
   font-family: var(--font-sans);
+  font-size-adjust: var(--font-sans-adjust);
   font-size: 0.88rem;
   font-weight: 600;
   padding: 0.3rem 0.9rem;
@@ -1672,20 +1794,17 @@ a {
    Toast (Undo)
    ========================================================= */
 
-.toast-region {
-  position: fixed;
+/* Each toast is a manual popover in the top layer (see Toast.tsx), so it is
+   placed against the viewport itself rather than by its region. */
+.toast {
+  inset: auto;
   left: 50%;
   bottom: calc(1.25rem + var(--tabbar-space));
-  transform: translateX(-50%);
-  z-index: 200;
+  translate: -50% 0;
+  margin: 0;
   width: max-content;
   max-width: calc(100vw - 2rem);
-}
-
-.toast {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+  border: none;
   padding: 0.6rem 0.6rem 0.6rem 1.2rem;
   background: var(--heading);
   color: var(--surface);
@@ -1693,6 +1812,14 @@ a {
   border-radius: 1.4rem;
   box-shadow: 0 12px 32px var(--shadow);
   animation: fade-in 160ms ease-out;
+}
+
+/* Laid out only while shown, so a closed popover stays hidden. The class is
+   the popover polyfill's stand-in for :popover-open. */
+.toast:is(:popover-open, .\:popover-open) {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 .toast-error {
@@ -1707,6 +1834,7 @@ a {
 
 .toast-undo {
   font-family: var(--font-sans);
+  font-size-adjust: var(--font-sans-adjust);
   font-size: 0.88rem;
   font-weight: 700;
   background: color-mix(in oklab, var(--surface) 18%, transparent);
@@ -1851,23 +1979,22 @@ a {
   }
 
   /* Forms rise from the bottom like a sheet */
-  .modal-backdrop {
-    align-items: flex-end;
-    padding: 0;
-  }
-
   .modal {
-    max-width: none;
+    width: 100%;
+    margin: auto auto 0;
     max-height: 92vh;
     border-radius: 26px 26px 0 0;
     border-bottom: none;
     padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .modal[open] {
     animation: sheet-up 200ms ease-out;
   }
 
   .modal:has(.link-overview),
   .modal:has(.link-queue) {
-    max-width: none;
+    width: 100%;
   }
 }
 

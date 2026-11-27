@@ -10,13 +10,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <script>
-      // Set the theme before first paint (src/hooks/useTheme.ts owns it after load).
+      // Before first paint, apply a pinned theme (src/hooks/useTheme.ts owns it
+      // after load). The meta drives color-scheme and light-dark(); data-theme
+      // is only for browsers without light-dark().
       try {
         var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.querySelector('meta[name="color-scheme"]').content = t;
         var dark = t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
         document.documentElement.dataset.theme = dark ? "dark" : "light";
       } catch (e) {}
     </script>
+    <!-- Every screen starts with a Supabase request; open the connection early.
+         crossorigin: supabase-js fetches in CORS mode. -->
+    <link rel="preconnect" href="%VITE_SUPABASE_URL%" crossorigin />
     <title>Book Tracker</title>
   </head>
   <body>

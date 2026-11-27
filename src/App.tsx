@@ -93,7 +93,7 @@ function App() {
       if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
       const el = e.target as HTMLElement;
       if (el.closest("input, textarea, select, [contenteditable]")) return;
-      if (document.querySelector(".modal-backdrop")) return;
+      if (document.querySelector("dialog[open]")) return;
       const handle = tab === "releases" ? releasesRef.current : tab === "authors" ? authorsRef.current : null;
       if (!handle) return;
       e.preventDefault();
@@ -180,6 +180,7 @@ function App() {
                       label: o.value === "system" ? "Match system theme" : `${o.label} theme`,
                       onSelect: () => setThemePref(o.value),
                       checked: themePref === o.value,
+                      group: "Theme",
                       divider: i === 0,
                     })),
                     { label: "Sign out", onSelect: signOut, divider: true },

@@ -147,7 +147,8 @@ export function AuthorCard({ author, isLoggedIn, onChanged }: AuthorCardProps) {
           This can’t be undone.
         </p>
         <div className="form-actions">
-          <button className="btn-secondary" onClick={() => setConfirmingDelete(false)}>
+          {/* The safe choice takes focus in a destructive dialog */}
+          <button className="btn-secondary" onClick={() => setConfirmingDelete(false)} data-autofocus>
             Cancel
           </button>
           <button className="btn-destructive" onClick={deleteAuthor} disabled={deleting}>

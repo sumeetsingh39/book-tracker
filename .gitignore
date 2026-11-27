@@ -31,3 +31,6 @@ supabase/.temp
 
 # Impeccable design-tool state (critiques, live-mode sessions)
 .impeccable/
+
+# Local database backups (personal data)
+supabase/backups/

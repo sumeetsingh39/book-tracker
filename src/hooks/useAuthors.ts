@@ -32,7 +32,7 @@ export function useAuthors() {
     setAuthors(
       (data as Author[]).map((a) => ({
         ...a,
-        books: [...a.books].sort((x, y) => releaseSortKey(x).localeCompare(releaseSortKey(y))),
+        books: a.books.toSorted((x, y) => releaseSortKey(x).localeCompare(releaseSortKey(y))),
       })),
     )
     setLoading(false)
@@ -62,7 +62,7 @@ export function useAuthors() {
     return true
   })
 
-  const sorted = [...filtered].sort((a, b) => {
+  const sorted = filtered.toSorted((a, b) => {
     if (sortField === 'name') {
       return a.name.localeCompare(b.name)
     }
